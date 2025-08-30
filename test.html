@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Learning Tracker Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .test-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .test-button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .test-button:hover {
+        background: #0056b3;
+      }
+      .log-container {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 15px;
+        margin-top: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .log-entry {
+        margin: 5px 0;
+        padding: 5px;
+        border-left: 3px solid #007bff;
+        background: white;
+      }
+      .error {
+        border-left-color: #dc3545;
+        color: #dc3545;
+      }
+      .success {
+        border-left-color: #28a745;
+        color: #28a745;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>YouTube Learning Tracker - テストページ</h1>
+
+    <div class="test-container">
+      <h2>拡張機能のテスト</h2>
+      <p>このページで拡張機能が正しく動作するかテストできます。</p>
+
+      <button class="test-button" onclick="testExtension()">
+        拡張機能をテスト
+      </button>
+      <button class="test-button" onclick="clearLogs()">ログをクリア</button>
+      <button class="test-button" onclick="checkConsole()">
+        コンソールをチェック
+      </button>
+    </div>
+
+    <div class="test-container">
+      <h2>テスト結果</h2>
+      <div id="log-container" class="log-container">
+        <div class="log-entry">テストを開始してください...</div>
+      </div>
+    </div>
+
+    <div class="test-container">
+      <h2>トラブルシューティング</h2>
+      <ul>
+        <li>
+          <strong>拡張機能が表示されない場合:</strong>
+          <ul>
+            <li>Chrome拡張機能ページで拡張機能が有効になっているか確認</li>
+            <li>ページをリロード</li>
+            <li>ブラウザのコンソールでエラーメッセージを確認</li>
+          </ul>
+        </li>
+        <li>
+          <strong>スタイルが適用されない場合:</strong>
+          <ul>
+            <li>CSSファイルが正しく読み込まれているか確認</li>
+            <li>manifest.jsonの設定を確認</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      function log(message, type = "info") {
+        const logContainer = document.getElementById("log-container");
+        const logEntry = document.createElement("div");
+        logEntry.className = `log-entry ${type}`;
+        logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logContainer.appendChild(logEntry);
+        logContainer.scrollTop = logContainer.scrollHeight;
+      }
+
+      function clearLogs() {
+        const logContainer = document.getElementById("log-container");
+        logContainer.innerHTML =
+          '<div class="log-entry">ログをクリアしました...</div>';
+      }
+
+      function testExtension() {
+        log("拡張機能のテストを開始...", "info");
+
+        // 拡張機能の要素が存在するかチェック
+        const learningControls = document.getElementById("learning-controls");
+        if (learningControls) {
+          log("✅ 学習コントロールが検出されました", "success");
+        } else {
+          log("❌ 学習コントロールが検出されませんでした", "error");
+        }
+
+        const videoRating = document.getElementById("video-rating");
+        if (videoRating) {
+          log("✅ 動画評価ボタンが検出されました", "success");
+        } else {
+          log("❌ 動画評価ボタンが検出されませんでした", "error");
+        }
+
+        // Chrome拡張機能のAPIが利用可能かチェック
+        if (typeof chrome !== "undefined" && chrome.runtime) {
+          log("✅ Chrome拡張機能APIが利用可能です", "success");
+        } else {
+          log("❌ Chrome拡張機能APIが利用できません", "error");
+        }
+
+        // ページのURLをチェック
+        log(`現在のURL: ${window.location.href}`, "info");
+
+        // 動画IDをチェック
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoId = urlParams.get("v");
+        if (videoId) {
+          log(`動画ID: ${videoId}`, "success");
+        } else {
+          log(
+            "動画IDが見つかりません（YouTubeの動画ページで実行してください）",
+            "error"
+          );
+        }
+
+        log("テスト完了", "info");
+      }
+
+      function checkConsole() {
+        log("ブラウザのコンソールを確認してください（F12キー）", "info");
+        log(
+          '拡張機能のログは "[YouTube Learning Tracker]" で始まります',
+          "info"
+        );
+
+        // コンソールにテストメッセージを出力
+        console.log(
+          "[YouTube Learning Tracker] テストメッセージ - コンソールが正常に動作しています"
+        );
+      }
+
+      // ページ読み込み時の自動テスト
+      window.addEventListener("load", () => {
+        log("ページが読み込まれました", "info");
+        setTimeout(() => {
+          testExtension();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

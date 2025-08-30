@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube学習トラッカー - 管理画面</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="lib/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      ヘッダー
+      <header class="dashboard-header">
+        <h1 class="dashboard-title">YouTube学習トラッカー</h1>
+        <p class="dashboard-subtitle">
+          あなたの学習進捗を可視化して、より効果的な学習を実現しましょう
+        </p>
+        <div class="header-links">
+          <a href="privacy-policy.html" class="privacy-link" target="_blank"
+            >プライバシーポリシー</a
+          >
+        </div>
+      </header>
+
+      統計カード
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="card-header">
+            <svg
+              class="card-icon"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+            <h3 class="card-title">今日の学習時間</h3>
+          </div>
+          <div class="stat-value" id="daily-time">00:00:00</div>
+          <div class="stat-label">目標: 2時間</div>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="daily-progress"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <svg
+              class="card-icon"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              ></path>
+            </svg>
+            <h3 class="card-title">総学習時間</h3>
+          </div>
+          <div class="stat-value" id="total-time">00:00:00</div>
+          <div class="stat-label">累計学習時間</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <svg
+              class="card-icon"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h4a1 1 0 110 2h-1v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6H3a1 1 0 110-2h4z"
+              ></path>
+            </svg>
+            <h3 class="card-title">評価済み動画</h3>
+          </div>
+          <div class="stat-value" id="rated-videos">0</div>
+          <div class="stat-label">理解度を記録した動画数</div>
+        </div>
+      </div>
+
+      学習時間チャート
+      <div class="dashboard-card">
+        <div class="card-header">
+          <svg
+            class="card-icon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+            ></path>
+          </svg>
+          <h3 class="card-title">週間学習時間</h3>
+        </div>
+        <div class="chart-container">
+          <canvas id="learning-chart"></canvas>
+        </div>
+      </div>
+
+      動画履歴セクション
+      <section class="video-history-section">
+        <h2 class="section-title">
+          <svg
+            class="card-icon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+            ></path>
+          </svg>
+          動画履歴
+        </h2>
+
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all">すべて</button>
+          <button class="filter-btn" data-filter="understood">
+            理解できた
+          </button>
+          <button class="filter-btn" data-filter="difficult">難しかった</button>
+          <button class="filter-btn" data-filter="recent">最近の動画</button>
+        </div>
+
+        <div id="video-grid" class="video-grid">
+          <div class="loading">
+            <div class="spinner"></div>
+            動画履歴を読み込み中...
+          </div>
+        </div>
+      </section>
+
+      データ管理セクション
+      <section class="data-management-section">
+        <h2 class="section-title">
+          <svg
+            class="card-icon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"
+            ></path>
+          </svg>
+          データ管理
+        </h2>
+        <p style="margin-bottom: 16px; color: var(--muted-foreground)">
+          学習データのバックアップ、エクスポート、インポートを行えます。
+        </p>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="export-data">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              ></path>
+            </svg>
+            データをエクスポート
+          </button>
+
+          <button class="btn btn-secondary" id="import-data">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"
+              ></path>
+            </svg>
+            データをインポート
+          </button>
+
+          <button class="btn btn-outline" id="create-backup">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
+              ></path>
+            </svg>
+            バックアップ作成
+          </button>
+
+          <button class="btn btn-destructive" id="reset-data">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              ></path>
+            </svg>
+            すべてのデータを削除
+          </button>
+        </div>
+      </section>
+    </div>
+
+    隠しファイル入力
+    <input type="file" id="file-input" accept=".json" style="display: none" />
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
